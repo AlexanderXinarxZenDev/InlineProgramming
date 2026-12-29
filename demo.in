@@ -1,0 +1,14 @@
+import lib.prompt
+import lib.numbers
+import lib.lists
+import lib.text
+
+obj str name = prompt.text("Your name: ")
+obj integer age = prompt.number("Your age: ")
+console.print("Hi", text.title(name))
+console.print("Age is prime:", numbers.is_prime(age))
+
+obj list[integer] scores = [90, 75, 90, 60]
+console.print("Average:", lists.average(scores))
+console.print("Largest:", lists.largest(scores))
+console.print("Unique:", lists.unique(scores))

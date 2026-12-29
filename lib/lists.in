@@ -1,0 +1,29 @@
+# Parameters are "any" so lists of every type are accepted
+export func numeric total(any xs) {
+    obj numeric result = 0
+    for (x in xs) { result += x }
+    return result
+}
+
+export func float average(any xs) {
+    if (len(xs) == 0) { error("average of an empty list") }
+    obj float sum = total(xs)
+    return sum / len(xs)
+}
+
+export func any largest(any xs) {
+    if (len(xs) == 0) { error("largest of an empty list") }
+    obj any best = xs[0]
+    for (x in xs) {
+        if (x > best) { best = x }
+    }
+    return best
+}
+
+export func any unique(any xs) {
+    obj list[any] out = []
+    for (x in xs) {
+        if (not out.contains(x)) { out.push(x) }
+    }
+    return out
+}

@@ -1,0 +1,19 @@
+export func str text(str question) {
+    return console.input(question)
+}
+
+export func integer number(str question) {
+    while (True) {
+        obj str answer = console.input(question)
+        try {
+            return integer(answer)
+        } except (e) {
+            console.print("Please type a whole number.", e)
+        }
+    }
+}
+
+export func bool yes(str question) {
+    obj str a = console.input(question + " (y/n) ").trim().lower()
+    return a == "y" or a == "yes"
+}

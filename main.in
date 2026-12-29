@@ -1,0 +1,9 @@
+console.print("hello world")
+obj integer age = integer(console.input("How old are you? "))
+if (age >= 25){
+     console.print("Old enough")
+} else if (age > 25) {
+     console.print("Matured")
+} else {
+     console.print("Nuh uh bro you aint getting in nigga")
+}

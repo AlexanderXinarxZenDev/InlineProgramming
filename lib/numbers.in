@@ -1,0 +1,29 @@
+export func numeric absolute(numeric n) {
+    if (n < 0) { return -n }
+    return n
+}
+
+export func numeric clamp(numeric n, numeric low, numeric high) {
+    if (n < low) { return low }
+    if (n > high) { return high }
+    return n
+}
+
+export func bool is_even(integer n) {
+    return n % 2 == 0
+}
+
+export func bool is_prime(integer n) {
+    if (n < 2) { return False }
+    for (obj integer d = 2; d * d <= n; d++) {
+        if (n % d == 0) { return False }
+    }
+    return True
+}
+
+export func integer factorial(integer n) {
+    if (n < 0) { error("factorial needs 0 or more") }
+    obj integer result = 1
+    for (x in range(2, n + 1)) { result *= x }
+    return result
+}

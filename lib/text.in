@@ -1,0 +1,18 @@
+export func str reverse(str s) {
+    obj str out = ""
+    for (c in s) { out = c + out }
+    return out
+}
+
+export func bool is_palindrome(str s) {
+    obj str clean = s.lower().replace(" ", "")
+    return clean == reverse(clean)
+}
+
+export func str title(str s) {
+    obj list[str] out = []
+    for (w in s.split(" ")) {
+        if (w != "") { out.push(w.slice(0, 1).upper() + w.slice(1).lower()) }
+    }
+    return out.join(" ")
+}

@@ -1,0 +1,111 @@
+# ===== Obj v0.2 : your template, fixed =====
+
+# Variables
+obj integer age = 25
+obj float pi = 3.14
+obj char c = 'a'
+obj str name = "Ann"
+obj bool ok = True
+obj null nothing = Null
+obj numeric big = 10 ** 30
+obj list[integer] xs = [1, 2, 3]
+obj dict[str, integer] ages = {"Ann": 25}
+obj option[integer] maybe = Null     # only option may hold Null
+obj ptr[integer] p = &age
+obj mem[16] buf                      # 16 raw cells (mem[0] = null address)
+obj data person = {name: "Ann", age: 25}
+
+# Operators
+#  =  +=  -=  *=  /=      assignment
+#  +  -  *  /  %  **      math
+#  == != < > <= >=        comparison
+#  and  or  not           logic
+#  x++  x--               increment, decrement
+#  xs[0]  d["k"]  o.f     index and field access
+#  &p  *p                 address-of and dereference
+
+# Input and Output
+console.print("Hello", name)           # prints with spaces, ends with newline
+obj integer i = 3
+console.printf("i is %i", i)           # format codes: %i %f %s %b
+console.error("Something broke")       # prints to the error stream
+# obj str who = console.input("Name: ")  # reads a line of text
+
+obj integer n = integer("5")           # conversion: integer() float() str() bool()
+
+# Special
+# halt()     stops the program
+# break      leaves a loop
+# continue   next loop turn
+if (n > 10) {
+    console.print("big")
+} else if (n == 5) {
+    console.print("five")
+} else {
+    console.print("small")
+}
+
+# Modules
+import math as m                       # import (with alias)
+obj mod sub = import math              # module stored in a variable
+console.print(m.sqrt(16), sub.pi)
+
+export func integer addition(integer x, integer a) {   # export
+    return x + a
+}
+
+# Functions and classes
+#   func <type> <name>(<type> arg, ...) { ... }     (no args is fine)
+func integer add(integer x, integer a) {
+    return x + a                       # return is its own keyword
+}
+console.print(add(2, 3))
+
+#   class <name> { fields, init, methods }
+class Foo {
+    obj str label = "foo"
+    func null init(str l) { self.label = l }
+    func str bar() {
+        console.print("foobar")
+        return self.label
+    }
+}
+
+# Class basics
+obj Foo f = new Foo("x")               # obj <Class> <var> = new <Class>(args)
+f.bar()
+f = new Foo("y")                       # re-define = plain assignment
+console.print(f.label)
+
+# While, For, Try, Except, Callback
+obj integer j = 0
+while (j < 3) {
+    j++
+    console.printf("j is %i", j)
+}
+for (x in xs) { console.print("item", x) }
+for (obj integer k = 0; k < 5; k++) {
+    if (k == 3) { break }
+    if (k == 1) { continue }
+    console.print("k =", k)
+}
+if (j > 2) { console.error("j is more than two.") }
+
+try {
+    import sub.mod.Math
+} except (e) {
+    console.print("except:", e)
+    import nothing.here                # fails again
+} callback {
+    console.print("callback: last fallback")
+}
+
+# then : reactive watcher (fires whenever i changes)
+then watcher (i > 10) {
+    console.print("i has reached more than 10.")
+} else {
+    console.print("i is ten or less.")
+}
+i = 5
+i = 11
+watcher.stop()
